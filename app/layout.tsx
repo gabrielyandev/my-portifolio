@@ -1,14 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
+import { personalInfo } from "@/data/portfolioData";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-plus-jakarta"
+  variable: "--font-plus-jakarta",
+  display: "swap"
 });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#090714" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8ff" }
+  ],
+  width: "device-width",
+  initialScale: 1
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-gabrielyandev.vercel.app"),
@@ -16,6 +28,9 @@ export const metadata: Metadata = {
   description:
     "Desenvolvedor Full-Stack especializado em sistemas web corporativos, dashboards interativos, PWAs com suporte a APK Android e landing pages de alta conversão. Solicite seu orçamento.",
   authors: [{ name: "Gabriel Yan", url: "https://github.com/gabrielyandev" }],
+  alternates: {
+    canonical: "/"
+  },
   keywords: [
     "Gabriel Yan",
     "Desenvolvedor Full-Stack",
@@ -32,7 +47,8 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: "/assets/favicon.png",
-    shortcut: "/assets/favicon.ico"
+    shortcut: "/assets/favicon.ico",
+    apple: "/assets/favicon.png"
   },
   openGraph: {
     title: "Gabriel Yan | Sistemas Web Sob Medida, PWAs & Landing Pages",
@@ -60,17 +76,58 @@ export const metadata: Metadata = {
   }
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: personalInfo.name,
+  alternateName: personalInfo.handle,
+  url: "https://portfolio-gabrielyandev.vercel.app",
+  jobTitle: personalInfo.role,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Salvador",
+    addressRegion: "BA",
+    addressCountry: "BR"
+  },
+  sameAs: [personalInfo.github, personalInfo.linkedin],
+  knowsAbout: [
+    "Full-Stack Web Development",
+    "PHP",
+    "Laravel",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Vue.js",
+    "Progressive Web Apps",
+    "MySQL",
+    "PostgreSQL"
+  ]
+};
+
 export default function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={plusJakartaSans.variable}>
+    <html lang="pt-BR" className={plusJakartaSans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
       <body className={plusJakartaSans.className}>
+        <a href="#conteudo-principal" className="skip-to-content">
+          Pular para o conteúdo principal
+        </a>
         <Navbar />
-        <main>{children}</main>
+        <main id="conteudo-principal">{children}</main>
         <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );

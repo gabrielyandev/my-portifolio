@@ -3,6 +3,16 @@
 import { ArrowUp, Github, Linkedin, MessageCircle, Code2 } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
+const quickLinks = [
+  { name: "Início", href: "#inicio" },
+  { name: "Serviços", href: "#servicos" },
+  { name: "Projetos", href: "#projetos" },
+  { name: "GitHub", href: "#github" },
+  { name: "Sobre", href: "#sobre" },
+  { name: "Experiência", href: "#resumo" },
+  { name: "Contato", href: "#contato" }
+];
+
 export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -13,8 +23,8 @@ export default function Footer() {
       style={{
         borderTop: "1px solid var(--border-color)",
         background: "var(--bg-secondary)",
-        paddingTop: "4.5rem",
-        paddingBottom: "3rem",
+        paddingTop: "4rem",
+        paddingBottom: "2.75rem",
         position: "relative",
         zIndex: 1
       }}
@@ -23,15 +33,15 @@ export default function Footer() {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-start",
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: "2rem",
-            marginBottom: "2.5rem"
+            marginBottom: "2.25rem"
           }}
         >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.6rem" }}>
               <div
                 style={{
                   width: "2rem",
@@ -62,11 +72,20 @@ export default function Footer() {
               style={{
                 fontSize: "0.92rem",
                 color: "var(--text-secondary)",
-                maxWidth: "480px"
+                maxWidth: "460px",
+                marginBottom: "1rem"
               }}
             >
               Desenvolvimento de Sistemas Web Sob Medida, Dashboards, PWAs e Landing Pages de Alta Conversão.
             </p>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+              {quickLinks.map((link) => (
+                <a key={link.name} href={link.href} className="nav-link" style={{ fontSize: "0.82rem" }}>
+                  {link.name}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
@@ -102,6 +121,7 @@ export default function Footer() {
             </a>
 
             <button
+              type="button"
               onClick={scrollToTop}
               aria-label="Voltar ao topo da página"
               style={{
@@ -118,14 +138,6 @@ export default function Footer() {
                 transition: "all 0.25s ease",
                 boxShadow: "0 4px 15px var(--purple-glow)"
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.boxShadow = "0 8px 25px var(--purple-glow)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "0 4px 15px var(--purple-glow)";
-              }}
             >
               <ArrowUp size={18} />
             </button>
@@ -134,7 +146,7 @@ export default function Footer() {
 
         <div
           style={{
-            paddingTop: "2rem",
+            paddingTop: "1.75rem",
             borderTop: "1px solid var(--border-color)",
             display: "flex",
             alignItems: "center",
@@ -149,7 +161,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Gabriel Yan &middot; Todos os direitos reservados.
           </div>
           <div style={{ color: "var(--purple-primary)", fontWeight: 600 }}>
-            Next.js &middot; TypeScript &middot; React &middot; Purple Theme
+            Next.js 15 &middot; React 19 &middot; TypeScript &middot; Purple Design System
           </div>
         </div>
       </div>

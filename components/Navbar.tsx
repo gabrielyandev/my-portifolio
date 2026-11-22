@@ -5,23 +5,72 @@ import Link from "next/link";
 import { Moon, Sun, Menu, X, MessageCircle, Code2 } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
+const navLinks = [
+  { name: "Início", href: "#inicio", id: "inicio" },
+  { name: "Serviços", href: "#servicos", id: "servicos" },
+  { name: "Projetos", href: "#projetos", id: "projetos" },
+  { name: "GitHub", href: "#github", id: "github" },
+  { name: "Sobre", href: "#sobre", id: "sobre" },
+  { name: "Experiência", href: "#resumo", id: "resumo" },
+  { name: "Habilidades", href: "#habilidades", id: "habilidades" },
+  { name: "Contato", href: "#contato", id: "contato" }
+];
+
 export default function Navbar() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("inicio");
 
   useEffect(() => {
+    const currentAttr = document.documentElement.getAttribute("data-theme") as "dark" | "light" | null;
     const saved = localStorage.getItem("theme") as "dark" | "light" | null;
-    const initial = saved || "dark";
+    const initial = currentAttr || saved || "dark";
     setTheme(initial);
     document.documentElement.setAttribute("data-theme", initial);
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled(y > 20);
+      const docHeight =
+        Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) -
+        window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+
+    // Scroll spy for active nav section
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+      observer.disconnect();
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -31,29 +80,20 @@ export default function Navbar() {
     document.documentElement.setAttribute("data-theme", next);
   };
 
-  const navLinks = [
-    { name: "Início", href: "#inicio" },
-    { name: "Serviços", href: "#servicos" },
-    { name: "Projetos", href: "#projetos" },
-    { name: "GitHub", href: "#github" },
-    { name: "Experiência", href: "#resumo" },
-    { name: "Habilidades", href: "#habilidades" },
-    { name: "Contato", href: "#contato" }
-  ];
-
   return (
     <nav
+      aria-label="Navegação principal"
       style={{
         position: "fixed",
         top: 0,
         left: 0,
         right: 0,
         zIndex: 50,
-        background: isScrolled ? "var(--navbar-bg)" : "transparent",
-        backdropFilter: isScrolled ? "blur(16px)" : "none",
-        WebkitBackdropFilter: isScrolled ? "blur(16px)" : "none",
+        background: isScrolled || isMenuOpen ? "var(--navbar-bg)" : "transparent",
+        backdropFilter: isScrolled || isMenuOpen ? "blur(16px)" : "none",
+        WebkitBackdropFilter: isScrolled || isMenuOpen ? "blur(16px)" : "none",
         borderBottom: isScrolled ? "1px solid var(--border-color)" : "1px solid transparent",
-        transition: "all 0.3s ease"
+        transition: "background 0.3s ease, border-color 0.3s ease"
       }}
     >
       <div
@@ -104,24 +144,16 @@ export default function Navbar() {
           style={{
             display: "none",
             alignItems: "center",
-            gap: "2.25rem"
+            gap: "1.65rem"
           }}
           className="desktop-nav"
         >
           {navLinks.map((link) => (
             <a
-              key={link.name}
+              key={link.id}
               href={link.href}
-              style={{
-                textDecoration: "none",
-                fontSize: "0.92rem",
-                fontWeight: 600,
-                color: "var(--text-secondary)",
-                letterSpacing: "0.01em",
-                transition: "color 0.2s ease"
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--purple-primary)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+              className={`nav-link ${activeSection === link.id ? "is-active" : ""}`}
+              aria-current={activeSection === link.id ? "page" : undefined}
             >
               {link.name}
             </a>
@@ -129,9 +161,9 @@ export default function Navbar() {
         </div>
 
         {/* Right Actions: Theme Toggle + Contact CTA */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
-          {/* Light / Dark Mode Toggle Button */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <button
+            type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Mudar para Modo Claro" : "Mudar para Modo Escuro"}
             title={theme === "dark" ? "Mudar para Modo Claro" : "Mudar para Modo Escuro"}
@@ -140,21 +172,13 @@ export default function Navbar() {
               border: "1px solid var(--border-color)",
               color: "var(--text-primary)",
               borderRadius: "10px",
-              width: "2.6rem",
-              height: "2.6rem",
+              width: "2.5rem",
+              height: "2.5rem",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               cursor: "pointer",
               transition: "all 0.2s ease"
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--purple-primary)";
-              e.currentTarget.style.boxShadow = "0 0 12px var(--purple-glow)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "var(--border-color)";
-              e.currentTarget.style.boxShadow = "none";
             }}
           >
             {theme === "dark" ? (
@@ -171,13 +195,16 @@ export default function Navbar() {
             className="btn-primary btn-sm desktop-only"
           >
             <MessageCircle size={15} />
-            <span>Contratar Serviços</span>
+            <span>Contratar</span>
           </a>
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Abrir menu"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav-drawer"
             className="mobile-toggle"
             style={{
               display: "flex",
@@ -194,9 +221,17 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Scroll Progress Indicator */}
+      <div
+        className="scroll-progress-bar"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
       {/* Mobile Drawer */}
       {isMenuOpen && (
         <div
+          id="mobile-nav-drawer"
           style={{
             position: "absolute",
             top: "4.75rem",
@@ -206,36 +241,41 @@ export default function Navbar() {
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
             borderBottom: "1px solid var(--border-color)",
-            padding: "2rem 1.5rem",
+            padding: "1.5rem",
             display: "flex",
             flexDirection: "column",
-            gap: "1.25rem",
-            boxShadow: "0 10px 40px rgba(0,0,0,0.4)"
+            gap: "0.75rem",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.35)"
           }}
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsMenuOpen(false)}
-              style={{
-                textDecoration: "none",
-                color: "var(--text-primary)",
-                fontSize: "1.05rem",
-                fontWeight: 600,
-                padding: "0.35rem 0"
-              }}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                style={{
+                  textDecoration: "none",
+                  color: isActive ? "var(--purple-primary)" : "var(--text-primary)",
+                  background: isActive ? "var(--purple-subtle)" : "transparent",
+                  borderRadius: "8px",
+                  fontSize: "1rem",
+                  fontWeight: 600,
+                  padding: "0.6rem 0.85rem"
+                }}
+              >
+                {link.name}
+              </a>
+            );
+          })}
           <a
             href={personalInfo.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"
             onClick={() => setIsMenuOpen(false)}
-            style={{ marginTop: "0.75rem", width: "100%" }}
+            style={{ marginTop: "0.5rem", width: "100%" }}
           >
             <MessageCircle size={17} />
             <span>Falar no WhatsApp</span>

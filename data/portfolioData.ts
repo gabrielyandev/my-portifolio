@@ -43,6 +43,27 @@ export interface Skill {
   category: "frontend" | "backend" | "database" | "tools";
 }
 
+export const WHATSAPP_NUMBER = "5571996504413";
+
+export function buildWhatsAppUrl(message?: string): string {
+  const defaultText =
+    "Olá Gabriel, vi seu portfólio e gostaria de solicitar um orçamento para desenvolver um projeto.";
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
+    message || defaultText
+  )}`;
+}
+
+export interface HeroMetric {
+  value: string;
+  label: string;
+}
+
+export const heroMetrics: HeroMetric[] = [
+  { value: "+3 anos", label: "Experiência em Tecnologia" },
+  { value: "1.120+", label: "Contribuições no Último Ano" },
+  { value: "Full-Stack", label: "Web, PWA & Android APK" }
+];
+
 export const personalInfo = {
   name: "Gabriel Yan",
   handle: "@gabrielyandev",
@@ -61,7 +82,7 @@ export const personalInfo = {
   cvPath: "/assets/curriculo.pdf",
   github: "https://github.com/gabrielyandev",
   linkedin: "https://www.linkedin.com/in/gabrielyandev/",
-  whatsapp: "https://api.whatsapp.com/send?phone=5571996504413&text=Ola%20Gabriel,%20vi%20seu%20portfolio%20e%20gostaria%20de%20solicitar%20um%20orcamento%20para%20desenvolver%20um%20projeto."
+  whatsapp: buildWhatsAppUrl()
 };
 
 export const services: ServiceItem[] = [
