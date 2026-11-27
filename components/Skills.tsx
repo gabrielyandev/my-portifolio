@@ -1,113 +1,75 @@
-"use client";
-
 import { Code2, Database, Wrench, Server } from "lucide-react";
 import { skills } from "@/data/portfolioData";
-import RevealOnScroll from "./RevealOnScroll";
+
+const categories = [
+  {
+    key: "frontend" as const,
+    title: "Front-end & Interface",
+    icon: <Code2 size={18} />
+  },
+  {
+    key: "backend" as const,
+    title: "Back-end & APIs",
+    icon: <Server size={18} />
+  },
+  {
+    key: "database" as const,
+    title: "Bancos de Dados",
+    icon: <Database size={18} />
+  },
+  {
+    key: "tools" as const,
+    title: "Mobile, DevOps & Ferramentas",
+    icon: <Wrench size={18} />
+  }
+];
 
 export default function Skills() {
-  const frontendSkills = skills.filter((s) => s.category === "frontend");
-  const backendSkills = skills.filter((s) => s.category === "backend");
-  const dbSkills = skills.filter((s) => s.category === "database");
-  const toolSkills = skills.filter((s) => s.category === "tools");
-
-  const categories = [
-    {
-      title: "FRONT-END & INTERFACE",
-      icon: <Code2 size={20} color="var(--purple-primary)" />,
-      items: frontendSkills
-    },
-    {
-      title: "BACK-END & APIS",
-      icon: <Server size={20} color="var(--purple-primary)" />,
-      items: backendSkills
-    },
-    {
-      title: "BANCOS DE DADOS & DADOS",
-      icon: <Database size={20} color="var(--purple-primary)" />,
-      items: dbSkills
-    },
-    {
-      title: "MOBILE, DEVOPS & FERRAMENTAS",
-      icon: <Wrench size={20} color="var(--purple-primary)" />,
-      items: toolSkills
-    }
-  ];
-
   return (
-    <section id="habilidades" className="section-py" style={{ position: "relative" }}>
+    <section id="habilidades" className="section">
       <div className="container">
-        <RevealOnScroll>
-          <div className="section-header">
-            <div className="section-tag">
-              <span className="section-tag-dot" />
-              <span>DOMÍNIO TÉCNICO & STACK</span>
-            </div>
-            <h2 className="section-title">
-              TECNOLOGIAS DE <span className="text-gradient">ALTA PERFORMANCE</span>
-            </h2>
-            <p className="section-subtitle">
-              Conjunto de ferramentas e linguagens consolidadas no mercado para construir sistemas escaláveis e seguros.
-            </p>
+        <div className="section-header">
+          <div className="section-eyebrow">
+            <span className="section-eyebrow-dot" aria-hidden="true" />
+            <span>Domínio técnico & Stack</span>
           </div>
-        </RevealOnScroll>
+          <h2 className="section-title">
+            Tecnologias de <span className="text-accent">alta performance</span>
+          </h2>
+          <p className="section-subtitle">
+            Ferramentas e linguagens consolidadas em produção para construir sistemas escaláveis, seguros e fáceis de manter.
+          </p>
+        </div>
 
-        <RevealOnScroll delay={80}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
-              gap: "1.75rem",
-              maxWidth: "1150px",
-              margin: "0 auto"
-            }}
-          >
-            {categories.map((cat, idx) => (
-              <div key={idx} className="glass-card" style={{ padding: "2rem 1.6rem" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.75rem",
-                    marginBottom: "1.5rem"
-                  }}
-                >
+        <div className="skills-grid">
+          {categories.map((cat) => {
+            const items = skills.filter((s) => s.category === cat.key);
+            return (
+              <div key={cat.key} className="surface-card skill-group-card">
+                <div style={{ display: "flex", alignItems: "center", gap: "0.7rem", marginBottom: "1.15rem" }}>
                   <div
-                    style={{
-                      padding: "0.6rem",
-                      borderRadius: "10px",
-                      background: "var(--purple-subtle)",
-                      border: "1px solid var(--border-color)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center"
-                    }}
+                    className="service-icon-box"
+                    style={{ width: "2.25rem", height: "2.25rem", marginBottom: 0, flexShrink: 0 }}
+                    aria-hidden="true"
                   >
                     {cat.icon}
                   </div>
-                  <h3
-                    style={{
-                      fontSize: "0.95rem",
-                      fontWeight: 800,
-                      letterSpacing: "0.04em",
-                      color: "var(--text-primary)"
-                    }}
-                  >
+                  <h3 style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>
                     {cat.title}
                   </h3>
                 </div>
 
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem" }}>
-                  {cat.items.map((skill, sIdx) => (
-                    <div key={sIdx} className="skill-pill">
-                      <span style={{ color: "var(--purple-primary)", fontWeight: 700 }}>&bull;</span>
-                      <span>{skill.name}</span>
-                    </div>
+                <div className="tag-row">
+                  {items.map((skill) => (
+                    <span key={skill.name} className="tag-chip">
+                      {skill.name}
+                    </span>
                   ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </RevealOnScroll>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

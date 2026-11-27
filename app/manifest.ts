@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Portfólio profissional de Gabriel Yan — Sistemas Web Sob Medida, Dashboards, PWAs e Landing Pages de Alta Conversão.",
     start_url: "/",
     display: "standalone",
-    background_color: "#090714",
-    theme_color: "#8b5cf6",
+    background_color: "#09090b",
+    theme_color: "#09090b",
     icons: [
       {
         src: "/assets/favicon.png",

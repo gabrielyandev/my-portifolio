@@ -17,7 +17,7 @@ export interface ServiceItem {
   title: string;
   subtitle: string;
   description: string;
-  icon: string;
+  icon: "LayoutDashboard" | "Smartphone" | "TrendingUp" | "Database";
   deliverables: string[];
   technologies: string[];
 }
@@ -43,6 +43,11 @@ export interface Skill {
   category: "frontend" | "backend" | "database" | "tools";
 }
 
+export interface HeroMetric {
+  value: string;
+  label: string;
+}
+
 export const WHATSAPP_NUMBER = "5571996504413";
 
 export function buildWhatsAppUrl(message?: string): string {
@@ -51,11 +56,6 @@ export function buildWhatsAppUrl(message?: string): string {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
     message || defaultText
   )}`;
-}
-
-export interface HeroMetric {
-  value: string;
-  label: string;
 }
 
 export const heroMetrics: HeroMetric[] = [
@@ -69,12 +69,9 @@ export const personalInfo = {
   handle: "@gabrielyandev",
   role: "Desenvolvedor Full-Stack & Engenheiro de Software",
   badge: "Disponível para novos projetos e contratos",
-  typingTexts: [
-    "Sistemas Web & Dashboards Sob Medida",
-    "Aplicações Multiplataforma & PWAs",
-    "Landing Pages de Alta Conversão",
-    "Arquiteturas Escaláveis & Bancos de Dados"
-  ],
+  heroHeadline: "Sistemas web sob medida, PWAs e interfaces de alta performance.",
+  heroSubtitle:
+    "Engenharia de software aplicada para transformar operações complexas em dashboards em tempo real, aplicações multiplataforma e páginas de conversão rápidas e confiáveis.",
   bioTitle: "Desenvolvedor Full-Stack especializado em soluções web corporativas e produtos digitais",
   bioDescription:
     "Com sólido domínio em front-end, back-end e engenharia de dados, desenvolvo sistemas sob medida para empresas e empreendedores que buscam eficiência operacional, automação de processos e alta conversão. Da concepção do banco de dados relacional à entrega de PWAs e dashboards em tempo real, construo aplicações seguras, responsivas e prontas para escalar.",
@@ -156,9 +153,7 @@ export const projects: Project[] = [
     description:
       "Sistema web full-stack desenvolvido para centralizar a gestão de chamados técnicos, fluxos de suporte interno e comunicação corporativa. O projeto conta com um painel administrativo robusto, sistema de controle de acesso, módulos de tutoriais, newsletter e uma central de notificações em tempo real.",
     image: "/assets/img/projects/ourobras-preview.png",
-    galleryImages: [
-      "/assets/img/projects/ourobras-preview.png"
-    ],
+    galleryImages: ["/assets/img/projects/ourobras-preview.png"],
     tags: ["Full-Stack", "PWA", "Laravel", "Vue.js", "Capacitor", "MySQL"],
     techStack: [
       "PHP 8.3",
@@ -209,9 +204,7 @@ export const projects: Project[] = [
     description:
       "Projeto de landing page responsiva desenvolvida para apresentação de planos, taxas e maquininhas de cartão (Ton), com foco total em experiência do usuário (UX) e conversão de vendas. A página conta com seções estruturadas contendo banner promocional, cronômetro regressivo dinâmico, comparativo de planos, cards de depoimentos de clientes, seção de perguntas frequentes (FAQ), apresentação de aplicativo mobile e diferenciais competitivos.",
     image: "/assets/img/projects/ton-landing.png",
-    galleryImages: [
-      "/assets/img/projects/ton-landing.png"
-    ],
+    galleryImages: ["/assets/img/projects/ton-landing.png"],
     tags: ["Landing Page", "Alta Conversão", "UX / UI", "Mobile First", "JavaScript"],
     techStack: [
       "HTML5 Semântico",

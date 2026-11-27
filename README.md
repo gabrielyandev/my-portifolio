@@ -2,20 +2,18 @@
 
 Portfólio profissional e plataforma de serviços de desenvolvimento de software sob medida, PWAs multiplataforma e landing pages de alta conversão.
 
-## Tecnologias & Recursos
+## Tecnologias & Arquitetura
 
-- **Framework**: Next.js 15 (App Router) com SEO técnico (`sitemap.xml`, `robots.txt`, `manifest.webmanifest` e JSON-LD)
-- **Biblioteca**: React 19 + TypeScript (strict)
-- **Estilização**: CSS Vanilla com Design System Purple / Violeta, Glassmorphism, suporte completo a **Modo Escuro e Modo Claro** (sem flash de tema ao carregar) e respeito a `prefers-reduced-motion`
-- **Efeitos 3D**: Canvas 3D HiDPI de alta performance com icosaedro guiado pela rolagem (`ScrollObject3D`) e pausa automática em abas inativas
-- **Integração GitHub**: Showcase interativo com heatmap multi-ano determinístico (2022–2026), modo confidencial (NDA), sincronização com API do GitHub e filtro dedicado para repositórios corporativos
-- **Ícones**: 100% SVG (Lucide React)
-
-## Projetos em Destaque
-
-1. **Portal Ourobras** — Sistema Web Full-Stack, PWA e empacotamento nativo via Capacitor (APK Android) para gestão de chamados corporativos.
-2. **TaskHub** — Plataforma de Gestão de Projetos e Tarefas com Quadro Kanban, KPIs em tempo real e relatórios dinâmicos.
-3. **Landing Page Ton** — Página de vendas e conversão de maquininhas com cronômetro regressivo dinâmico e comparativo de planos.
+- **Framework**: Next.js 15 (App Router + Server Components + ISR `revalidate`) com SEO técnico (`sitemap.xml`, `robots.txt`, `manifest.webmanifest`, JSON-LD) e otimização de imagens (`AVIF` / `WebP`)
+- **Biblioteca**: React 19 + TypeScript (`strict`)
+- **Design System**: CSS modular orientado a Design Engineering (tokens neutros + acento violeta sutil, tipografia com *tracking* óptico, Dark/Light mode sem flash, suporte a `prefers-reduced-motion`, `prefers-reduced-transparency` e `prefers-contrast`)
+- **Interações & Mobile-Native**:
+  - `vaul` para bottom sheets nativos com gestos 1:1 no mobile
+  - `motion` (`motion/react`) para transições direcionais com springs criticamente amortecidos e modal interruptível
+  - `sonner` para notificações táteis sincronizadas ao tema ativo
+  - Baseline mobile-native (`viewport-fit=cover`, `100svh`, `env(safe-area-inset-*)`, `touch-action: manipulation`, inputs ≥ 16px, hover protegido por `@media (hover: hover) and (pointer: fine)`)
+- **Integração GitHub**: Cache server-side em `lib/github.ts`, heatmap multi-ano (2022–2026), atividades sincronizadas por ano e Modo Confidencial (NDA) coerente em toda a vitrine
+- **Ícones**: 100% SVG (`lucide-react`)
 
 ## Como Executar Localmente
 
@@ -25,7 +23,8 @@ npm run dev
 ```
 
 Scripts disponíveis:
-- `npm run dev` — inicia o servidor de desenvolvimento em [http://localhost:3000](http://localhost:3000)
-- `npm run typecheck` — verifica os tipos TypeScript (`tsc --noEmit`)
-- `npm run build` — gera o build otimizado de produção
-- `npm run start` — inicia o build de produção
+- `npm run dev` — servidor de desenvolvimento em [http://localhost:3000](http://localhost:3000)
+- `npm run typecheck` — verificação estrita de tipos (`tsc --noEmit`)
+- `npm run lint` — verificação ESLint (`next lint`)
+- `npm run build` — build otimizado de produção
+- `npm run start` — executa o build de produção

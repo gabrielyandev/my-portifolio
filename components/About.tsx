@@ -1,155 +1,94 @@
-"use client";
-
 import { Github, Linkedin, MapPin, Target, Database, Code2 } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
-import RevealOnScroll from "./RevealOnScroll";
+
+const highlights = [
+  {
+    icon: <Code2 size={18} />,
+    title: "Desenvolvimento",
+    desc: "Full-Stack Web & PWAs"
+  },
+  {
+    icon: <Database size={18} />,
+    title: "Bancos de Dados",
+    desc: "MySQL, PostgreSQL & Firebird"
+  },
+  {
+    icon: <MapPin size={18} />,
+    title: "Localização",
+    desc: "Salvador, BA - Brasil"
+  },
+  {
+    icon: <Target size={18} />,
+    title: "Foco Técnico",
+    desc: "Engenharia de Software"
+  }
+];
 
 export default function About() {
-  const highlights = [
-    {
-      icon: <Code2 size={20} color="var(--purple-primary)" />,
-      title: "DESENVOLVIMENTO",
-      desc: "Full-Stack Web & PWAs"
-    },
-    {
-      icon: <Database size={20} color="var(--purple-primary)" />,
-      title: "BANCOS DE DADOS",
-      desc: "MySQL, Postgres & Firebird"
-    },
-    {
-      icon: <MapPin size={20} color="var(--purple-primary)" />,
-      title: "LOCALIZAÇÃO",
-      desc: "Salvador, BA - Brasil"
-    },
-    {
-      icon: <Target size={20} color="var(--purple-primary)" />,
-      title: "FOCO TÉCNICO",
-      desc: "Engenharia de Software"
-    }
-  ];
-
   return (
-    <section id="sobre" className="section-py" style={{ position: "relative" }}>
+    <section id="sobre" className="section">
       <div className="container">
-        <RevealOnScroll>
-          <div className="section-header">
-            <div className="section-tag">
-              <span className="section-tag-dot" />
-              <span>SOBRE MIM & PERFIL</span>
-            </div>
-            <h2 className="section-title">
-              COMPROMISSO COM <span className="text-gradient">EXCELÊNCIA TÉCNICA</span>
-            </h2>
-            <p className="section-subtitle">{personalInfo.bioTitle}</p>
+        <div className="section-header">
+          <div className="section-eyebrow">
+            <span className="section-eyebrow-dot" aria-hidden="true" />
+            <span>Sobre mim</span>
           </div>
-        </RevealOnScroll>
+          <h2 className="section-title">
+            Compromisso com <span className="text-accent">excelência técnica</span>
+          </h2>
+          <p className="section-subtitle">{personalInfo.bioTitle}</p>
+        </div>
 
-        <RevealOnScroll delay={80}>
-          <div style={{ maxWidth: "920px", margin: "0 auto" }}>
-            <div className="glass-card" style={{ padding: "clamp(1.75rem, 4vw, 2.75rem) clamp(1.35rem, 4vw, 2.25rem)" }}>
-              <p
-                style={{
-                  fontSize: "1.06rem",
-                  lineHeight: "1.85",
-                  color: "var(--text-secondary)",
-                  marginBottom: "2.25rem"
-                }}
-              >
-                {personalInfo.bioDescription}
-              </p>
+        <div className="about-grid">
+          <div className="surface-card" style={{ padding: "clamp(1.5rem, 3vw, 2.25rem)" }}>
+            <p className="card-body" style={{ fontSize: "1rem", marginBottom: "1.75rem" }}>
+              {personalInfo.bioDescription}
+            </p>
 
-              {/* Highlights Grid */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                  gap: "1.25rem",
-                  paddingTop: "2rem",
-                  borderTop: "1px solid var(--border-color)",
-                  marginBottom: "2.25rem"
-                }}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
               >
-                {highlights.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="process-step-card"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.85rem",
-                      padding: "0.85rem 1rem"
-                    }}
-                  >
-                    <div
-                      style={{
-                        padding: "0.55rem",
-                        borderRadius: "8px",
-                        background: "var(--purple-subtle)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0
-                      }}
-                    >
-                      {item.icon}
-                    </div>
-                    <div>
-                      <div
-                        style={{
-                          fontSize: "0.72rem",
-                          color: "var(--text-muted)",
-                          letterSpacing: "0.06em",
-                          fontWeight: 700
-                        }}
-                      >
-                        {item.title}
-                      </div>
-                      <div
-                        style={{
-                          fontSize: "0.92rem",
-                          color: "var(--text-primary)",
-                          fontWeight: 700
-                        }}
-                      >
-                        {item.desc}
-                      </div>
-                    </div>
+                <Linkedin size={15} />
+                <span>Perfil no LinkedIn</span>
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
+              >
+                <Github size={15} />
+                <span>Repositórios no GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="about-facts-grid">
+            {highlights.map((item) => (
+              <div key={item.title} className="surface-card fact-card">
+                <div
+                  className="service-icon-box"
+                  style={{ width: "2.25rem", height: "2.25rem", marginBottom: 0, flexShrink: 0 }}
+                  aria-hidden="true"
+                >
+                  {item.icon}
+                </div>
+                <div>
+                  <div className="card-kicker" style={{ color: "var(--text-muted)" }}>
+                    {item.title}
                   </div>
-                ))}
+                  <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--text-primary)" }}>
+                    {item.desc}
+                  </div>
+                </div>
               </div>
-
-              {/* Connect Buttons */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  flexWrap: "wrap",
-                  gap: "1rem",
-                  alignItems: "center"
-                }}
-              >
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary btn-sm"
-                >
-                  <Linkedin size={16} />
-                  <span>Perfil Profissional no LinkedIn</span>
-                </a>
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary btn-sm"
-                >
-                  <Github size={16} />
-                  <span>Repositórios no GitHub</span>
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
-        </RevealOnScroll>
+        </div>
       </div>
     </section>
   );

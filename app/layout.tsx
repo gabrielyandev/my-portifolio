@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import ThemeToaster from "@/components/ThemeToaster";
 import { personalInfo } from "@/data/portfolioData";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -15,11 +16,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#090714" },
-    { media: "(prefers-color-scheme: light)", color: "#faf8ff" }
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" }
   ],
   width: "device-width",
-  initialScale: 1
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content"
 };
 
 export const metadata: Metadata = {
@@ -76,7 +79,7 @@ export const metadata: Metadata = {
   }
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');var active=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-theme',active);var c=active==='light'?'#fafafa':'#09090b';var metas=document.querySelectorAll('meta[name="theme-color"]');metas.forEach(function(m){m.setAttribute('content',c);});}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -128,6 +131,7 @@ export default function RootLayout({
         <main id="conteudo-principal">{children}</main>
         <Footer />
         <ScrollToTop />
+        <ThemeToaster />
       </body>
     </html>
   );

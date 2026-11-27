@@ -8,7 +8,8 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > 480);
+      const next = window.scrollY > 520;
+      setVisible((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -16,7 +17,8 @@ export default function ScrollToTop() {
   }, []);
 
   const handleClick = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
@@ -27,7 +29,7 @@ export default function ScrollToTop() {
       title="Voltar ao topo"
       className={`scroll-top-fab ${visible ? "is-visible" : ""}`}
     >
-      <ArrowUp size={18} />
+      <ArrowUp size={17} />
     </button>
   );
 }
