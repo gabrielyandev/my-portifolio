@@ -65,7 +65,7 @@ export default function GithubShowcaseClient({ initialData }: GithubShowcaseClie
           <div className="section-header" style={{ marginBottom: 0 }}>
             <div className="section-eyebrow">
               <span className="section-eyebrow-dot" aria-hidden="true" />
-              <span>GitHub & Repositórios</span>
+              <span>03 / GitHub & Repositórios</span>
             </div>
             <h2 className="section-title">
               Atividade & <span className="text-accent">código aberto</span>
