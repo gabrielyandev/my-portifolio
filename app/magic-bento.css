@@ -26,12 +26,17 @@
 }
 
 [data-theme="light"] {
-  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-canvas: #f6f5fb;
+  --bg-primary: #f6f5fb;
+  --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.94);
+  --border-default: rgba(15, 23, 42, 0.12);
+  --border-subtle: rgba(15, 23, 42, 0.09);
   --purple-glow: rgba(109, 40, 217, 0.2);
   --gradient-main: linear-gradient(135deg, #7c3aed 0%, #6366f1 52%, #4f46e5 100%);
-  --gradient-card: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 242, 254, 0.95) 100%);
+  --gradient-card: linear-gradient(155deg, #ffffff 0%, #f5f2fe 100%);
+  --shadow-card: 0 6px 22px -8px rgba(15, 23, 42, 0.08);
   --shadow-glow: 0 16px 36px -12px rgba(109, 40, 217, 0.18);
   --spotlight-tint: rgba(109, 40, 217, 0.08);
 }
@@ -80,6 +85,21 @@ main {
   padding-top: clamp(4.25rem, 7vw, 5.75rem);
   padding-bottom: clamp(4.25rem, 7vw, 5.75rem);
   position: relative;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-header-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  max-width: 100%;
+}
+
+.section-header-split .section-subtitle {
+  max-width: 40rem;
 }
 
 /* Magic UI Animated Shiny Text */
@@ -119,7 +139,7 @@ main {
 
 .navbar-shell {
   pointer-events: auto;
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
   height: 3.9rem;
   padding: 0 1.05rem;

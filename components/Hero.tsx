@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { personalInfo, heroMetrics, skills } from "@/data/portfolioData";
 import { MagicCard } from "@/components/ui/MagicCard";
-import { BorderBeam } from "@/components/ui/BorderBeam";
 import { TechMarquee } from "@/components/ui/TechMarquee";
 
 export default function Hero() {
@@ -33,14 +32,14 @@ export default function Hero() {
         <div className="hero-bento-grid" style={{ marginBottom: "1.5rem" }}>
           {/* Main Identity & Value Proposition Card */}
           <MagicCard
+            beam
+            beamDuration={10}
             spotlightSize={380}
             style={{
               background: "var(--gradient-card)",
               padding: "clamp(1.75rem, 4vw, 3rem)"
             }}
           >
-            <BorderBeam size={140} duration={10} borderWidth={1.5} />
-
             <div style={{ display: "flex", flexDirection: "column", height: "100%", justifyContent: "space-between", gap: "2rem" }}>
               <div>
                 {/* Top Status Row */}
@@ -89,12 +88,12 @@ export default function Hero() {
                 {/* Editorial Headline */}
                 <h1
                   style={{
-                    fontSize: "clamp(2.2rem, 4.4vw, 3.45rem)",
+                    fontSize: "clamp(2.15rem, 4.2vw, 3.3rem)",
                     fontWeight: 800,
-                    lineHeight: 1.09,
-                    letterSpacing: "-0.035em",
+                    lineHeight: 1.12,
+                    letterSpacing: "-0.025em",
                     marginBottom: "1.25rem",
-                    maxWidth: "16ch"
+                    maxWidth: "18ch"
                   }}
                 >
                   Sistemas web, PWAs e{" "}

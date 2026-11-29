@@ -1,23 +1,28 @@
 "use client";
 
 import { useCallback, useRef, type ReactNode, type CSSProperties, type HTMLAttributes } from "react";
+import { BorderBeam } from "./BorderBeam";
 
 interface MagicCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
   spotlightSize?: number;
+  beam?: boolean;
+  beamDuration?: number;
 }
 
 /**
  * Adapted from Magic UI's MagicCard (spotlight cursor-tracking border & surface glow)
- * Implemented in zero-dependency React + CSS variables for fast bundle size & theme parity.
+ * BorderBeam mounts at the card's outer padding box so it traces the exact card edge.
  */
 export function MagicCard({
   children,
   className = "",
   style,
   spotlightSize = 280,
+  beam = false,
+  beamDuration = 10,
   onPointerMove,
   onPointerLeave,
   ...props
@@ -64,6 +69,7 @@ export function MagicCard({
       {...props}
     >
       <div className="magic-card-spotlight" aria-hidden="true" />
+      {beam && <BorderBeam size={135} duration={beamDuration} borderWidth={1.5} />}
       <div className="magic-card-content">{children}</div>
     </div>
   );

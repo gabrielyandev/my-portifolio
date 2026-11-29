@@ -57,16 +57,7 @@ export default function Skills() {
     <section id="habilidades" className="section-py" style={{ position: "relative" }}>
       <div className="container">
         <RevealOnScroll>
-          <div
-            className="section-header"
-            style={{
-              display: "flex",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "1.5rem"
-            }}
-          >
+          <div className="section-header-split">
             <div>
               <div className="section-eyebrow">
                 <span className="section-tag-dot" />

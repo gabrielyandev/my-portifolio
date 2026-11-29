@@ -15,7 +15,6 @@ import {
 import { personalInfo, buildWhatsAppUrl } from "@/data/portfolioData";
 import RevealOnScroll from "./RevealOnScroll";
 import { MagicCard } from "@/components/ui/MagicCard";
-import { BorderBeam } from "@/components/ui/BorderBeam";
 
 export default function HireCTA() {
   const [selectedProjectType, setSelectedProjectType] = useState("Sistema Web / Dashboard");
@@ -54,6 +53,8 @@ export default function HireCTA() {
       <div className="container">
         <RevealOnScroll>
           <MagicCard
+            beam
+            beamDuration={9}
             spotlightSize={460}
             style={{
               padding: "clamp(1.75rem, 5vw, 3.5rem) clamp(1.35rem, 4vw, 3rem)",
@@ -61,8 +62,6 @@ export default function HireCTA() {
               borderColor: "var(--border-hover)"
             }}
           >
-            <BorderBeam size={150} duration={9} borderWidth={1.5} />
-
             <div className="hero-grid">
               {/* Left Info Column */}
               <div>

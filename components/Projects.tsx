@@ -7,7 +7,6 @@ import { projects, Project, buildWhatsAppUrl } from "@/data/portfolioData";
 import ProjectModal from "./ProjectModal";
 import RevealOnScroll from "./RevealOnScroll";
 import { MagicCard } from "@/components/ui/MagicCard";
-import { BorderBeam } from "@/components/ui/BorderBeam";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -37,12 +36,12 @@ export default function Projects() {
             {/* Featured Spotlight Case (Full Width Span) */}
             {featuredProject && (
               <MagicCard
+                beam
+                beamDuration={11}
                 className="project-featured-span"
                 spotlightSize={420}
                 style={{ padding: "clamp(1.25rem, 3vw, 2rem)" }}
               >
-                <BorderBeam size={130} duration={11} borderWidth={1.5} />
-
                 <div className="project-featured-inner">
                   {/* Left: Browser Chrome Screenshot Frame */}
                   <div
